@@ -1,16 +1,11 @@
 name: Unit tests
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
 
   code-format:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     defaults:
       run:
@@ -34,7 +29,7 @@ jobs:
         run: black . --check
 
   agentlab:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     defaults:
       run:
@@ -90,7 +85,7 @@ jobs:
         # run: pytest -n 5 --durations=10 -m 'not pricy' -v agentlab/tests/experiments/test_launch_exp.py
 
   browsergym-core:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     defaults:
       run:
@@ -121,7 +116,7 @@ jobs:
         run: pytest -n 5 --durations=10 -m 'not pricy' -v tests/core
 
   browsergym-miniwob:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     defaults:
       run:
@@ -167,7 +162,7 @@ jobs:
         run: pytest -n 5 --durations=10 -m 'not pricy' -v tests/miniwob
 
   browsergym-experiments:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     defaults:
       run:
@@ -214,7 +209,7 @@ jobs:
         run: pytest -n 5 --durations=10 -m 'not pricy' -v tests/experiments
 
   browsergym-webarena-fast:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     if: ${{ false && startsWith(github.ref, 'refs/heads/main') }}
 
     defaults:
@@ -251,10 +246,11 @@ jobs:
           WA_MAP: "${{ vars.WA_MAP }}"
           WA_HOMEPAGE: "${{ vars.WA_HOMEPAGE }}"
           OPENAI_API_KEY: ""
-        run: pytest -n 5 --durations=10 -m 'not slow and not pricy' --slowmo 1000 -v tests/webarena
+        run: pytest -n 5 --durations=10 -m 'not slow and not pricy' --slowmo 
+          1000 -v tests/webarena
 
   browsergym-webarena-slow:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     needs:
       - browsergym-webarena-fast
 
@@ -292,10 +288,11 @@ jobs:
           WA_MAP: "${{ vars.WA_MAP }}"
           WA_HOMEPAGE: "${{ vars.WA_HOMEPAGE }}"
           OPENAI_API_KEY: ""
-        run: pytest -n 5 --durations=10 -m 'slow and not pricy' --slowmo 1000 -v tests/webarena
+        run: pytest -n 5 --durations=10 -m 'slow and not pricy' --slowmo 1000 -v
+          tests/webarena
 
   browsergym-visualwebarena-fast:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     if: ${{ false && startsWith(github.ref, 'refs/heads/main') }}
 
     defaults:
@@ -335,7 +332,7 @@ jobs:
           pytest -n 5 --durations=10 -m 'not slow and not pricy' --slowmo 1000 -v tests/visualwebarena
 
   browsergym-visualwebarena-slow:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     needs:
       - browsergym-visualwebarena-fast
 
@@ -377,7 +374,7 @@ jobs:
           pytest --durations=10 -m 'slow and not pricy and serial' --slowmo 1000 -v tests/visualwebarena
 
   browsergym-assistantbench:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     defaults:
       run:
